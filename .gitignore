@@ -1,0 +1,14 @@
+# Output binaan (dijana oleh `node build.mjs`)
+dist/
+
+# Fail produk berbayar — JANGAN muat naik ke repositori awam
+*.pptx
+*.pdf
+*.key
+
+# Lain-lain
+node_modules/
+.DS_Store
+test-results/
+.env
+.env.*
