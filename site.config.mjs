@@ -24,7 +24,7 @@ export default {
   site: {
     // Isi selepas domain/hosting siap, cth. 'https://binaaplikasisendiri.com'
     // (tanpa garis miring di hujung). Diperlukan untuk pautan kanonik & imej kongsi.
-    url: '',
+    url: 'https://zero2heroapps.netlify.app',
     lang: 'ms',
     title: 'Bina Aplikasi Sendiri — Belajar Bina Aplikasi Web Dengan Claude, Tanpa Coding | Zero to Hero Apps',
     description:

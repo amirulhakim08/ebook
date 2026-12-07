@@ -54,9 +54,12 @@ function validate(file, html) {
   // 2) Tiada nama platform lain dalam kandungan awam (abaikan skrip analitik).
   //    Semak teks yang kelihatan + atribut yang dibaca orang/enjin carian (alt, aria-label, meta content, JSON-LD).
   const clean = html.replace(c.analytics.headSnippet || '\u0000', '');
-  const attrs = [...clean.matchAll(/\b(?:alt|aria-label|title|content|data-caption)="([^"]*)"/g)].map((m) => m[1]);
-  const ld = [...clean.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  const visible = clean.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
+  //    Alamat laman sendiri (cth. *.netlify.app) dikecualikan — ia alamat, bukan kandungan pemasaran.
+  const own = c.site.url.replace(/\/$/, '');
+  const cleanNoUrl = own ? clean.split(own).join(' ') : clean;
+  const attrs = [...cleanNoUrl.matchAll(/\b(?:alt|aria-label|title|content|data-caption)="([^"]*)"/g)].map((m) => m[1]);
+  const ld = [...cleanNoUrl.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  const visible = cleanNoUrl.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
   const text = [visible, ...attrs, ...ld].join(' ').toLowerCase();
   for (const w of BANNED) {
     const re = new RegExp(`(^|[^a-z])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i');
